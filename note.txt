@@ -1,16 +1,35 @@
+# Image Encryption Experiments
+
+Where this came from
+---
+
 From our image processing course this semester;
 i think i've able to understand the core concepts of images enough to mess with it
+
 And from my Enzypher project which revolves around encryption;
 i thought about building some encryption algorithms from scratch and experiment with them.
+
+The idea
+---
+
 So we all know images are made of pixels, right?
 Which are represented as a matrix of numbers, right?
-Where the numbers are the pixel values[0, 255] telling the intensity values of each image.
+Where the numbers are the pixel values[0, 255] telling the intensity values of each pixel.
 
 Now listen to me, what if we ignore all the encryption algorithms that exist;
 i.e pretend there were no algorithms for encrypting images.
+
 Now lets try and come up with different mathematically based varieties of algorithms;
 where we mess with the numbers...
 and make sure we're always able to get them back when we need them.
 We could even apply the concepts of random substitution as well.
+
+Gotchas
+---
+
+Transforming the image and saving it as JPEG can lose some of the pixels, so decryption produces gabbarge.
+
+For now
+---
 
 Gimmie a sec, i'll be back!
