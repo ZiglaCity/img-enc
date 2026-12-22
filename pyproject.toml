@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Lets tests import img_enc straight from src/ without installing it.
+pythonpath = ["src"]
+testpaths = ["tests"]
