@@ -31,8 +31,9 @@ Transforming the image and saving it as JPEG can lose some of the pixels, so dec
 
 Pixels have 256 possible values [0, 255], so the wrap around is % 256.
 
-Pixels are stored as uint8, which silently wraps on its own (200 + 120 = 64) before any % runs.
-Widen to a bigger int type (e.g. int16) before doing the math, then convert back to uint8.
+Pixels are stored as uint8, which wraps at 256 on its own (200 + 120 = 64),
+but numpy refuses keys outside [0, 255] (OverflowError), and other math will go past 255 anyway.
+So widen to a bigger int type (e.g. int16), do the math, % 256, then convert back to uint8.
 
 Testing an algorithm, we still have the original, since we're the ones encrypting it.
 So we can check that encrypt -> decrypt gives back exactly the same numbers: np.array_equal(original, decrypted).
