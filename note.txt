@@ -29,7 +29,28 @@ Gotchas
 
 Transforming the image and saving it as JPEG can lose some of the pixels, so decryption produces gabbarge.
 
-For now
----
+Pixels have 256 possible values [0, 255], so the wrap around is % 256.
 
-Gimmie a sec, i'll be back!
+Pixels are stored as uint8, which silently wraps on its own (200 + 120 = 64) before any % runs.
+Widen to a bigger int type (e.g. int16) before doing the math, then convert back to uint8.
+
+Testing an algorithm, we still have the original, since we're the ones encrypting it.
+So we can check that encrypt -> decrypt gives back exactly the same numbers: np.array_equal(original, decrypted).
+Looking isn't enough, values off by 1 look identical.
+Once an algorithm passes, we trust its decrypt on images we don't have the original of.
+
+Progress
+---
+Just tried out the most basic encryption, substitution by shift:
+every pixel value gets the key added, wrapping around at 256; decrypt subtracts it back.
+
+Most keys leave the encrypted image a little obvious, but it still looks encrypted.
+That's because every pixel moves by the same amount, so shapes and edges survive;
+only the colours change, with bands where the values wrap around.
+
+Next
+---
+Add a `type` param to Substitution to choose which kind of substitution to use.
+There'll be several general varieties stored in our data;
+if type is "shift", we shift with the key (what we have now).
+

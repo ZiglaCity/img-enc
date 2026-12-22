@@ -1,19 +1,15 @@
 import numpy as np
+
+
 class Substitution:
-    def __init__(self, key):
+    def __init__(self, key=100):
         self.key = key
 
     def encrypt(self, image):
-        height, width = image.shape[0:2]
-
-        result = image.copy()
-        for i in range(height):
-            for j in range(width):
-                result[i][j] = [0, 0, 0]
-
-        return result
-
-
+        # Widen to int16 so the addition can't wrap before the modulo.
+        shifted = (image.astype(np.int16) + self.key) % 256
+        return shifted.astype(np.uint8)
 
     def decrypt(self, image):
-        pass
+        unshifted = (image.astype(np.int16) - self.key) % 256
+        return unshifted.astype(np.uint8)
