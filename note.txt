@@ -49,9 +49,8 @@ Most keys leave the encrypted image a little obvious, but it still looks encrypt
 That's because every pixel moves by the same amount, so shapes and edges survive;
 only the colours change, with bands where the values wrap around.
 
-Next
----
-Add a `type` param to Substitution to choose which kind of substitution to use.
-There'll be several general varieties stored in our data;
-if type is "shift", we shift with the key (what we have now).
+Added an `etype` param to Substitution to choose which kind of substitution to use.
+"shift" shifts with the key; the others are 30 random tables in data.py (random_01 ... random_30).
+A table is a shuffle of [0, 255], so pixel value v becomes table[v];
+decrypt uses the reverse table to get v back.
 
